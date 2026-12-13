@@ -1,0 +1,41 @@
+name: Build English Teacher APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Install Flet
+        run: pip install flet
+
+      - name: Prepare assets
+        run: |
+          mkdir -p assets
+          if [ -f "icon.png" ]; then cp icon.png assets/icon.png; fi
+          if [ -f "english_database.json" ]; then cp english_database.json assets/english_database.json; fi
+
+      - name: Build Android APK (ARM64 for S24 Ultra)
+        run: flet build apk --target-platform android-arm64 --project "English Teacher" --org "com.uzdev"
+
+      - name: Upload English Teacher APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: English-Teacher-APK
+          path: build/apk/*.apk
