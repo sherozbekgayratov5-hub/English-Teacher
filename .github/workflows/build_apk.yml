@@ -26,7 +26,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: "stable"
+          flutter-version: "3.47.9"
 
       - name: Install Flet
         run: pip install flet
@@ -38,7 +38,7 @@ jobs:
           if [ -f "english_database.json" ]; then cp english_database.json assets/english_database.json; fi
 
       - name: Build Android APK (ARM64 for S24 Ultra)
-        run: flet build apk --arch arm64 --project "English Teacher" --org "com.uzdev"
+        run: yes | flet build apk --arch arm64 --project "English Teacher" --org "com.uzdev"
 
       - name: Upload English Teacher APK
         uses: actions/upload-artifact@v4
