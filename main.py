@@ -20,11 +20,24 @@ def load_words():
         {"en": "Determine", "tr": "/dɪˈtɜː.mɪn/", "uz": "Aniqlamoq", "ex": "Logic determines the output."},
     ]
 
+def make_btn(text, bgcolor, text_color, on_click_fn, border_color=None):
+    return ft.Container(
+        content=ft.Text(text, size=15, weight=ft.FontWeight.BOLD, color=text_color, text_align=ft.TextAlign.CENTER),
+        bgcolor=bgcolor,
+        padding=15,
+        border_radius=14,
+        border=ft.Border.all(1, border_color if border_color else bgcolor),
+        alignment=ft.Alignment.CENTER,
+        width=float("inf"),
+        ink=True,
+        on_click=on_click_fn
+    )
+
 def main(page: ft.Page):
     page.title = "English Teacher"
     page.theme_mode = ft.ThemeMode.DARK
     page.bgcolor = "#090D16"
-    page.padding = 16
+    page.padding = 18
     page.scroll = ft.ScrollMode.AUTO
 
     ALL_WORDS = load_words()
@@ -37,7 +50,7 @@ def main(page: ft.Page):
     msg_text = ft.Text("", size=14, weight=ft.FontWeight.BOLD, text_align=ft.TextAlign.CENTER)
 
     area = ft.Column(spacing=10)
-    inp = ft.TextField(hint_text="Inglizchasini yozing...", border_radius=12, text_align=ft.TextAlign.CENTER)
+    inp = ft.TextField(hint_text="Inglizchasini yozing...", border_radius=12, text_align=ft.TextAlign.CENTER, bgcolor="#162032")
 
     def render():
         area.controls.clear()
@@ -48,24 +61,8 @@ def main(page: ft.Page):
             title_text.value = w["en"]
             sub_text.value = f"{w.get('tr', '')}\n\nTarjimasi: {w['uz']}"
             ex_text.value = w.get("ex", "")
-            area.controls.append(
-                ft.ElevatedButton(
-                    "YODLADIM, SINAB KO'R!",
-                    bgcolor="#10B981",
-                    color="#FFFFFF",
-                    width=float("inf"),
-                    height=50,
-                    on_click=lambda _: go_test()
-                )
-            )
-            area.controls.append(
-                ft.OutlinedButton(
-                    "Keyingi so'z ➡️",
-                    width=float("inf"),
-                    height=45,
-                    on_click=lambda _: next_word()
-                )
-            )
+            area.controls.append(make_btn("YODLADIM, SINAB KO'R!", "#10B981", "#FFFFFF", lambda _: go_test()))
+            area.controls.append(make_btn("Keyingi so'z ➡️", "#0F172A", "#38BDF8", lambda _: next_word(), "#334155"))
         elif state["step"] == "test":
             title_text.value = w["uz"]
             sub_text.value = "Inglizcha tarjimasini tanlang:"
@@ -74,16 +71,7 @@ def main(page: ft.Page):
             opts = random.sample(others, min(3, len(others))) + [w["en"]]
             random.shuffle(opts)
             for opt in opts:
-                area.controls.append(
-                    ft.ElevatedButton(
-                        opt,
-                        bgcolor="#1E293B",
-                        color="#FFFFFF",
-                        width=float("inf"),
-                        height=48,
-                        on_click=lambda e, s=opt: check_opt(s)
-                    )
-                )
+                area.controls.append(make_btn(opt, "#1E293B", "#F8FAFC", lambda e, s=opt: check_opt(s), "#334155"))
         elif state["step"] == "type":
             title_text.value = w["uz"]
             sub_text.value = f"Endi klaviaturada yozing ({len(w['en'])} harf):"
@@ -91,14 +79,7 @@ def main(page: ft.Page):
             inp.value = ""
             area.controls.extend([
                 inp,
-                ft.ElevatedButton(
-                    "TEKSHIRISH",
-                    bgcolor="#38BDF8",
-                    color="#090D16",
-                    width=float("inf"),
-                    height=50,
-                    on_click=lambda _: check_type()
-                )
+                make_btn("TEKSHIRISH", "#38BDF8", "#090D16", lambda _: check_type())
             ])
         page.update()
 
@@ -137,6 +118,7 @@ def main(page: ft.Page):
         padding=24,
         border_radius=20,
         bgcolor="#162032",
+        border=ft.Border.all(1, "#1E293B"),
         width=float("inf")
     )
 
