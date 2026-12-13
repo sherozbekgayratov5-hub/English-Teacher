@@ -1,0 +1,17 @@
+[project]
+name = "english-teacher"
+version = "1.0.0"
+description = "English Teacher - Shaxsiy ingliz tili o'rgatuvchi ilova"
+requires-python = ">=3.9"
+dependencies = [
+    "flet>=0.25.0",
+]
+
+[tool.flet]
+org = "com.uzdev"
+product = "English Teacher"
+company = "UzDev Studio"
+copyright = "Copyright (C) 2026"
+
+[tool.flet.android]
+split_per_abi = true
