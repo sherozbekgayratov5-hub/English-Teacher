@@ -12,6 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -32,7 +38,7 @@ jobs:
           if [ -f "english_database.json" ]; then cp english_database.json assets/english_database.json; fi
 
       - name: Build Android APK (ARM64 for S24 Ultra)
-        run: flet build apk --target-platform android-arm64 --project "English Teacher" --org "com.uzdev"
+        run: flet build apk --arch arm64 --project "English Teacher" --org "com.uzdev"
 
       - name: Upload English Teacher APK
         uses: actions/upload-artifact@v4
