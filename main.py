@@ -14,10 +14,10 @@ def load_words():
             except:
                 pass
     return [
-        {"en": "Algorithm", "tr": "/ˈæl.ɡə.rɪ.ðəm/", "uz": "Algoritm", "ex": "A good algorithm makes code run faster.", "level": 1},
-        {"en": "Variable", "tr": "/ˈveə.ri.ə.bəl/", "uz": "O'zgaruvchi", "ex": "Store the score in a variable.", "level": 1},
-        {"en": "Consistent", "tr": "/kənˈsɪs.tənt/", "uz": "Muntazam", "ex": "Consistent practice is the key.", "level": 1},
-        {"en": "Determine", "tr": "/dɪˈtɜː.mɪn/", "uz": "Aniqlamoq", "ex": "Logic determines the output.", "level": 1},
+        {"en": "Algorithm", "tr": "/ˈæl.ɡə.rɪ.ðəm/", "uz": "Algoritm", "ex": "A good algorithm makes code run faster."},
+        {"en": "Variable", "tr": "/ˈveə.ri.ə.bəl/", "uz": "O'zgaruvchi", "ex": "Store the score in a variable."},
+        {"en": "Consistent", "tr": "/kənˈsɪs.tənt/", "uz": "Muntazam", "ex": "Consistent practice is the key."},
+        {"en": "Determine", "tr": "/dɪˈtɜː.mɪn/", "uz": "Aniqlamoq", "ex": "Logic determines the output."},
     ]
 
 def main(page: ft.Page):
