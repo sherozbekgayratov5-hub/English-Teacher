@@ -37,8 +37,8 @@ jobs:
           if [ -f "icon.png" ]; then cp icon.png assets/icon.png; fi
           if [ -f "english_database.json" ]; then cp english_database.json assets/english_database.json; fi
 
-      - name: Build Android APK (ARM64 for S24 Ultra)
-        run: yes | flet build apk --arch arm64 --project "English Teacher" --org "com.uzdev"
+      -       - name: Build Android APK (ARM64 for S24 Ultra)
+        run: yes | flet build apk --arch arm64-v8a --project "English Teacher" --org "com.uzdev"
 
       - name: Upload English Teacher APK
         uses: actions/upload-artifact@v4
